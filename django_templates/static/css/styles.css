@@ -1,0 +1,89 @@
+body {
+    max-width: 1040px;
+    margin: auto;
+    padding: 0 5%;
+    background: #faf8f1;
+    color: #23332f;
+    font: 17px/1.5 Arial, sans-serif;
+}
+
+header, nav, article, form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+header {
+    justify-content: space-between;
+    padding: 20px 0;
+    border-bottom: 1px solid #ccc9bc;
+}
+
+footer {
+    margin-top: 48px;
+    padding: 20px 0;
+    border-top: 1px solid #ccc9bc;
+    color: #646962;
+    font-size: 15px;
+}
+
+main { margin-top: 36px; }
+a { color: #20594d; text-underline-offset: 4px; }
+a:hover { color: #a64024; }
+h1, h2 { font-family: Georgia, serif; line-height: 1.1; }
+h1 { font-size: clamp(36px, 5vw, 52px); }
+h2 { font-size: 30px; }
+
+.books, .photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    gap: 26px;
+}
+
+.books a { text-decoration: none; }
+.books a > span { float: right; font-size: 15px; }
+.books a:hover .cover { transform: translateY(-4px); }
+
+.cover {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    aspect-ratio: 3 / 4;
+    box-sizing: border-box;
+    margin-bottom: 16px;
+    padding: 12% 9% 9% 12%;
+    border-radius: 3px 8px 8px 3px;
+    background: #215650;
+    color: #fff5dc;
+    box-shadow: inset 12px 0 #0002, 0 6px 10px #241e141c;
+    font: 17px Georgia, serif;
+    text-align: center;
+}
+
+.cover strong { font-size: 29px; }
+.cover span:last-child { border-top: 1px solid #fff6; padding-top: 12px; }
+.color-2 { background: #344c70; }
+.color-3 { background: #963f2a; }
+.color-4 { background: #64435a; }
+
+article { gap: 6%; margin-top: 28px; }
+article .cover { width: min(100%, 280px); padding: 36px 22px 24px 32px; }
+article > div:last-child { flex: 1 1 300px; max-width: 560px; }
+
+form { gap: 10px; }
+label { width: 100%; }
+input, button {
+    border: 1px solid #b5b9ab;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font: inherit;
+}
+
+input { min-width: 0; flex: 1; }
+button { background: #20594d; color: white; cursor: pointer; }
+.error { color: #a02915; }
+figure { margin: 24px 0 0; }
+img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+ol { columns: 190px; padding-left: 36px; }
+li { padding: 2px 0; }

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% load custom_filters %}
+
+{% block title %}{{ book.title }}{% endblock %}
+
+{% block content %}
+    <a href="{% url 'book_list' %}">← Все книги</a>
+    <article>
+        {% include 'catalog/cover.html' %}
+        <div>
+            <h1>{{ book.title }}</h1>
+            <p>{{ book.author }} · {{ book.year }} г.</p>
+            <p>{{ book.description }}</p>
+            <b>Цена: {{ book.price|format_currency }}</b>
+        </div>
+    </article>
+{% endblock %}

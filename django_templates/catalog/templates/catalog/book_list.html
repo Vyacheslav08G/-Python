@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load custom_filters %}
+
+{% block title %}Список книг{% endblock %}
+
+{% block content %}
+    <h1>Книжная полка</h1>
+    <div class="books">
+        {% for book in books %}
+            <a href="{% url 'book_detail' book.pk %}">
+                {% include 'catalog/cover.html' %}
+                <b>{{ book.price|format_currency }}</b>
+                <span>О книге →</span>
+            </a>
+        {% empty %}
+            <p>Пока нет книг.</p>
+        {% endfor %}
+    </div>
+{% endblock %}
